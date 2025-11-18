@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  micro-tools:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: alcazar:8077/compai/micro-tools:latest
+    env_file:
+      - .env
+    restart: unless-stopped
+    ports:
+      - "7202:7202"
+    networks:
+      - compai-net
+    volumes:
+      - ./.env:/app/.env:ro
+
+networks:
+  compai-net:
+    driver: bridge
